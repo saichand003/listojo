@@ -8829,7 +8829,6 @@ button.ld-cta-ghost { cursor: pointer; }
 .result-foot {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
   gap: .6rem;
   margin-top: auto;
   padding-top: .75rem;
@@ -8856,13 +8855,13 @@ button.ld-cta-ghost { cursor: pointer; }
 .result-msg {
   position: relative;
   z-index: 2;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex: 1 0 100%;
-  min-height: 44px;
-  margin-top: .15rem;
-  padding: .65rem 1rem;
+  margin-left: auto;
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: .5rem 1.1rem;
   border: 1px solid var(--primary-fill);
   border-radius: var(--r-md, 8px);
   background: var(--primary-fill);
