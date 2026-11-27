@@ -162,6 +162,21 @@ class ListingWorkflowTests(TestCase):
         self.assertContains(response, 'Pool')
         self.assertContains(response, 'match')
 
+    def test_community_card_has_message_button_to_inquiry_form(self):
+        response = self.client.get(reverse('listing_list'), {
+            'category': 'rentals',
+            'city': 'Irving',
+            'property_type': 'apartment',
+        })
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(self.community, response.context['communities'])
+        self.assertContains(
+            response,
+            f'href="{reverse("community_detail", args=[self.community.pk])}#inquiry-form" class="result-msg">Message</a>',
+            html=False,
+        )
+
     def test_listing_inquiry_creates_assigned_lead_and_sends_email(self):
         response = self.client.post(f'/listing/{self.active_listing.pk}/', {
             'name': 'Arjun Patel',

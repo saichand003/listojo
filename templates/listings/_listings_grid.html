@@ -91,7 +91,11 @@
                         Verified community
                     </span>
                 </span>
-                {% if user.is_authenticated and community.owner_id == user.id %}<span class="own-badge">Your listing</span>{% endif %}
+                {% if user.is_authenticated and community.owner_id == user.id %}<span class="own-badge">Your listing</span>
+                {% else %}
+                {# Communities take contact through the detail page's inquiry rail, which routes to the leasing team. #}
+                <a href="{% url 'community_detail' community.pk %}#inquiry-form" class="result-msg">Message</a>
+                {% endif %}
             </div>
         </div>
     </article>
@@ -205,6 +209,13 @@
                     data-owner="{{ listing.owner.username }}">Message</button>
                 {% elif listing.owner %}
                 <a href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}" class="result-msg">Message</a>
+                {% elif listing.organization %}
+                {% comment %}
+                  Community listings have no individual owner to chat with, so
+                  Message goes to the inquiry form, which routes a lead to the
+                  community's assigned agent. That form works signed in or out.
+                {% endcomment %}
+                <a href="{% url 'listing_detail' listing.pk %}#inquiry-form" class="result-msg">Message</a>
                 {% endif %}
             </div>
         </div>

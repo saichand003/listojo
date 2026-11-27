@@ -8829,6 +8829,7 @@ button.ld-cta-ghost { cursor: pointer; }
 .result-foot {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: .6rem;
   margin-top: auto;
   padding-top: .75rem;
@@ -8855,21 +8856,26 @@ button.ld-cta-ghost { cursor: pointer; }
 .result-msg {
   position: relative;
   z-index: 2;
-  margin-left: auto;
-  flex-shrink: 0;
-  padding: .4rem .8rem;
-  border: 1px solid var(--border);
-  border-radius: var(--r-sm);
-  background: var(--surface);
-  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 0 100%;
+  min-height: 44px;
+  margin-top: .15rem;
+  padding: .65rem 1rem;
+  border: 1px solid var(--primary-fill);
+  border-radius: var(--r-md, 8px);
+  background: var(--primary-fill);
+  color: #fff;
   font-family: var(--font-head);
-  font-size: .8125rem;
-  font-weight: 600;
+  font-size: .9375rem;
+  font-weight: 700;
   text-decoration: none;
   cursor: pointer;
-  transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
 }
-@media (hover:hover) and (pointer:fine) { .result-msg:hover { border-color: var(--primary); color: var(--primary); } }
+@media (hover:hover) and (pointer:fine) { .result-msg:hover { background: var(--primary-fill-dk); border-color: var(--primary-fill-dk); color: #fff; } }
+.result-msg:active { transform: scale(.97); }
 .result-msg:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
 /* ═══════════════════════════════════════════════════════════════
