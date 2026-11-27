@@ -1,0 +1,20 @@
+{% load humanize i18n %}
+{% comment %}
+  Beds, baths and size as one plain text line ("2 bd · 1 ba · 1,180 sq ft"),
+  the way every major listing site writes it: no icons, no dividers. A room
+  has no bedroom count of its own, so it reads "Private room"; a blank count
+  is left out rather than shown as a studio.
+
+  Expects: listing.
+{% endcomment %}
+{% if listing.accommodation_type == 'room' or listing.category == 'roommates' or listing.bedrooms is not None or listing.bathrooms or listing.square_footage %}
+<p class="spec-line">
+  {% spaceless %}
+  {% if listing.accommodation_type == 'room' or listing.category == 'roommates' %}<span>{% translate "Private room" %}</span>
+  {% elif listing.bedrooms == 0 %}<span>{% translate "Studio" %}</span>
+  {% elif listing.bedrooms %}<span><b>{{ listing.bedrooms }}</b> {% translate "bd" context "bedrooms, short" %}</span>{% endif %}
+  {% if listing.bathrooms %}<span><b>{{ listing.bathrooms|floatformat:"-1" }}</b> {% if listing.bathrooms == 1 %}{% translate "ba" context "one bathroom, short" %}{% else %}{% translate "ba" context "bathrooms, short" %}{% endif %}</span>{% endif %}
+  {% if listing.square_footage %}<span><b>{{ listing.square_footage|intcomma }}</b> {% translate "sq ft" %}</span>{% endif %}
+  {% endspaceless %}
+</p>
+{% endif %}

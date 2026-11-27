@@ -193,7 +193,7 @@ def _apply_listing_ordering(listings_qs, params: SearchParams):
 
 
 def _matching_communities(user, params: SearchParams) -> list[Community]:
-    cqs = Community.objects.filter(status='active').select_related('nearest_downtown').prefetch_related(
+    cqs = Community.objects.filter(status='active').select_related('nearest_downtown', 'managed_by').prefetch_related(
         'images', 'floor_plans__units', 'nearby_groceries__store', 'nearby_transit__station')
     if params.city:
         cqs = cqs.filter(city__icontains=params.city)
@@ -392,7 +392,7 @@ def build_listing_search_context(request) -> dict:
 
     # The Fit Report reads each card's nearby places; prefetch them so a page
     # of cards is a handful of queries, not a handful per card.
-    base_qs = Listing.objects.select_related('owner', 'nearest_downtown').prefetch_related(
+    base_qs = Listing.objects.select_related('owner__profile', 'organization', 'nearest_downtown').prefetch_related(
         'images', 'nearby_schools__school', 'nearby_groceries__store', 'nearby_transit__station')
     listings_qs = _apply_listing_filters(base_qs, params, request.user)
     listings_qs = _apply_listing_ordering(listings_qs, params)

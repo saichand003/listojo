@@ -7700,122 +7700,109 @@ footer {
 /* Second trending row (homes for sale) sits under the rentals grid. */
 .trend-row-next { margin-top: 4rem; }
 @media (max-width: 640px) { .trend-row-next { margin-top: 2.5rem; } }
-.trend-grid .trend-card { width: auto; border: none; box-shadow: var(--shadow-sm); }
-@media (hover:hover) and (pointer:fine) {
-  .trend-grid .trend-card:hover { box-shadow: var(--shadow-lg); transform: none; }
-}
-.trend-grid .trend-card-media { height: auto; aspect-ratio: 16 / 10; }
-.trend-grid .trend-card-media img { transition-duration: 500ms; }
-.trend-chips {
-  position: absolute;
-  top: .6rem; left: .6rem;
-  display: flex;
-  gap: .3rem;
-}
-.trend-chips .trend-chip { position: static; display: inline-flex; align-items: center; gap: .2rem; box-shadow: var(--shadow-xs); }
-.trend-chip-soft {
-  background: color-mix(in srgb, var(--surface) 90%, transparent);
-  color: var(--accent-dk);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-
-.trend-score {
-  position: absolute;
-  top: .6rem; right: .6rem;
-  padding: .22rem .6rem;
-  border-radius: 999px;
-  background: var(--accent-fill);
-  color: var(--on-accent);
-  font-family: var(--font-head);
-  font-size: .6875rem;
-  font-weight: 700;
+.trend-grid .trend-card {
+  position: relative;
+  width: auto;
+  border: none;
   box-shadow: var(--shadow-sm);
 }
-.trend-verified {
-  position: absolute;
-  left: .6rem; right: .6rem; bottom: .6rem;
-  display: flex;
-  align-items: center;
-  gap: .3rem;
-  padding: .3rem .55rem;
-  border-radius: var(--r-xs);
-  background: rgba(10,15,29,.8);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  color: #fff;
-  font-family: var(--font-head);
-  font-size: .6875rem;
-  font-weight: 600;
+@media (hover:hover) and (pointer:fine) {
+  .trend-grid .trend-card:hover { box-shadow: var(--shadow-lg); transform: none; }
+  .trend-grid .trend-card:hover .trend-card-title a { color: var(--primary); }
 }
-.trend-verified svg { color: var(--accent-2); flex-shrink: 0; }
+.trend-grid .trend-card:focus-within { box-shadow: 0 0 0 2px var(--primary), var(--shadow-md); }
+.trend-grid .trend-card-media { height: auto; aspect-ratio: 16 / 10; }
+.trend-grid .trend-card-media img { transition-duration: 500ms; }
+/* One chip at most on the photo (5 of 5 reference sites). */
+.trend-grid .trend-chip {
+  top: .75rem; left: .75rem;
+  background: rgba(255,255,255,.94);
+  color: var(--text);
+  box-shadow: var(--shadow-xs);
+}
 
-.trend-grid .trend-card-body { padding: var(--sp-6); gap: .25rem; }
-.trend-grid .trend-card-price { font-size: 1.5rem; }
-.trend-grid .trend-card-pricerow { align-items: center; margin-bottom: .1rem; }
-.trend-fav {
-  flex-shrink: 0;
-  margin-left: auto;
-  width: 34px; height: 34px;
+/* The whole card is one link: the title's link is stretched over it. The
+   heart sits above it (z-index) so it stays its own control. */
+.card-link { color: inherit; text-decoration: none; }
+.card-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.card-link:focus-visible { outline: none; }
+
+/* Save heart on the photo, top-right. */
+.fav-heart {
+  position: absolute;
+  top: .6rem; right: .6rem;
+  z-index: 2;
+  width: 36px; height: 36px;
   display: inline-flex; align-items: center; justify-content: center;
   padding: 0;
   border: none;
   border-radius: 50%;
-  background: var(--surface-2);
-  color: var(--text-2);
+  background: rgba(255,255,255,.94);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
   cursor: pointer;
-  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-press) var(--ease-out);
+  transition: color var(--dur-fast) var(--ease-out), transform var(--dur-press) var(--ease-out);
 }
-.trend-fav svg { fill: currentColor; }
-.trend-fav:active { transform: scale(.92); }
-@media (hover:hover) and (pointer:fine) {
-  .trend-fav:hover { background: #FDE8EC; color: #E11D48; }
-}
-.trend-fav.save-pill-active { color: #E11D48; background: #FDE8EC; }
+.fav-heart svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; }
+.fav-heart.is-saved { color: #E11D48; }
+.fav-heart.is-saved svg { fill: currentColor; }
+.fav-heart:active { transform: scale(.92); }
+@media (hover:hover) and (pointer:fine) { .fav-heart:hover { color: #E11D48; } }
+.fav-heart:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
-.trend-grid .trend-card-title { font-size: 1.25rem; -webkit-line-clamp: 1; line-clamp: 1; }
-.trend-grid .trend-card-loc { font-size: .875rem; color: var(--text-2); margin-top: .15rem; }
-.trend-grid .trend-card-loc svg { color: var(--primary); }
-.trend-grid .trend-card-specs {
-  gap: .4rem var(--sp-4);
-  margin: .6rem 0;
-  padding: .6rem 0;
-  border-bottom: 1px solid var(--border);
-  font-size: .8125rem;
+.trend-grid .trend-card-body { padding: var(--sp-5) var(--sp-6) var(--sp-6); gap: .3rem; }
+/* Price first and largest. */
+.trend-grid .trend-card-price {
+  margin: 0;
+  font-size: 1.625rem;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
 }
-.trend-grid .trend-card-specs li { display: inline-flex; align-items: center; gap: .3rem; }
-.trend-grid .trend-card-specs li + li::before { content: none; }
-.trend-reason {
+.trend-card-none { font-size: 1.125rem; font-weight: 700; letter-spacing: -.01em; color: var(--text-2); }
+.trend-card-from { font-family: var(--font-body); font-size: .875rem; font-weight: 500; color: var(--text-2); letter-spacing: 0; }
+
+/* Specs as one plain line: "2 bd · 1 ba · 1,180 sq ft". */
+.spec-line {
+  margin: 0;
   display: flex;
-  align-items: flex-start;
-  gap: .35rem;
-  margin-bottom: var(--sp-4);
-  padding: .55rem .7rem;
-  border-radius: var(--r-sm);
-  background: var(--primary-soft);
-  color: var(--primary);
-  font-size: .875rem;
-  font-weight: 500;
-  line-height: 1.45;
+  flex-wrap: nowrap;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: .9375rem;
+  color: var(--text);
 }
-.trend-reason svg { flex-shrink: 0; margin-top: .15rem; }
-.trend-grid .trend-card-cta {
+.spec-line > span { flex-shrink: 0; }
+.spec-line > span:last-child { flex-shrink: 1; overflow: hidden; text-overflow: ellipsis; }
+.spec-line > span + span::before { content: '\00B7'; margin: 0 .45rem; color: var(--text-3); }
+.spec-line b { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.trend-grid .trend-card-title {
+  margin-top: .35rem;
+  font-size: 1rem;
+  font-weight: 600;
+  -webkit-line-clamp: 1; line-clamp: 1;
+}
+.trend-grid .trend-card-loc {
   display: block;
-  margin: auto 0 0;
-  padding: .6rem;
-  border-radius: var(--r-sm);
-  background: var(--surface-3);
-  color: var(--primary);
-  font-family: var(--font-head);
   font-size: .875rem;
-  font-weight: 700;
-  text-align: center;
-  text-decoration: none;
-  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-@media (hover:hover) and (pointer:fine) {
-  .trend-grid .trend-card-cta:hover { background: var(--primary-fill); color: var(--on-primary); }
+
+/* Commute (and up to two tags) as one line of plain text, no callout box. */
+.commute-line {
+  margin: .35rem 0 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: .875rem;
+  color: var(--text-2);
 }
+.commute-line-main { color: var(--primary); font-weight: 600; }
+.commute-line > span + span::before { content: '\00B7'; margin: 0 .4rem; color: var(--text-3); font-weight: 400; }
+.commute-line-tag { text-transform: capitalize; }
 
 /* Testimonials */
 .home-testimonials-grid {
@@ -8683,3 +8670,132 @@ button.ld-cta-ghost { cursor: pointer; }
   font-size: .6875rem; font-weight: 700; color: var(--text-2); white-space: nowrap;
 }
 
+
+/* ═══════════════════════════════════════════════════════════════
+   RESULTS CARD (listing_list) — vertical shape, used in list view and on
+   phones. Split view turns the same markup into a horizontal row (see
+   #list-panel.map-mode in listing_list.html). Price first and largest, specs
+   as one text line, address, one commute line, then who lists it. The title
+   link is stretched over the card, so there is no "View" button.
+   ═══════════════════════════════════════════════════════════════ */
+.result-card { position: relative; border: none; box-shadow: var(--shadow-sm); background: var(--surface); }
+@media (hover:hover) and (pointer:fine) {
+  .result-card:hover { transform: none; box-shadow: var(--shadow-lg); }
+  .result-card:hover .result-title a { color: var(--primary); }
+}
+.result-card:focus-within { box-shadow: 0 0 0 2px var(--primary), var(--shadow-md); }
+.result-card .listing-thumb-wrap { border-radius: 0; }
+.result-card .listing-thumb-track,
+.result-card .listing-thumb,
+.result-card .listing-thumb-placeholder { height: 220px; }
+/* Photo controls sit above the stretched card link. */
+.result-card .thumb-nav,
+.result-card .thumb-dots { z-index: 3; }
+.result-card .fav-heart { z-index: 3; }
+.result-card .thumb-count { left: auto; right: .6rem; bottom: .6rem; top: auto; border-radius: 999px; padding: .2rem .55rem; font-weight: 600; }
+.result-card .fav-heart + .thumb-count { right: .6rem; }
+.result-chip {
+  position: absolute;
+  top: .75rem; left: .75rem;
+  z-index: 2;
+  padding: .22rem .6rem;
+  border-radius: 999px;
+  background: rgba(255,255,255,.94);
+  color: var(--text);
+  font-family: var(--font-head);
+  font-size: .6875rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  box-shadow: var(--shadow-xs);
+}
+
+.result-body { padding: var(--sp-4) var(--sp-5) var(--sp-4); gap: .25rem; }
+.result-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+/* The match controls are their own buttons, so they sit above the card link. */
+.result-top .match-score-chip,
+.result-top .match-score-badge { position: relative; z-index: 2; flex-shrink: 0; }
+.result-price {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -.025em;
+  line-height: 1.15;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.result-price-unit { margin-left: .1rem; font-family: var(--font-body); font-size: .8125rem; font-weight: 500; letter-spacing: 0; color: var(--text-2); }
+.result-price-from { font-family: var(--font-body); font-size: .875rem; font-weight: 500; letter-spacing: 0; color: var(--text-2); }
+.result-price-none { font-size: 1.0625rem; font-weight: 700; color: var(--text-2); letter-spacing: -.01em; }
+
+.result-title {
+  margin: .35rem 0 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.result-address {
+  margin: 0;
+  font-size: .875rem;
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Fit report, when the renter gave preferences: plain text, no tinted box. */
+.result-card .match-factor { margin: .4rem 0 0; padding: 0; background: none; border: none; font-size: .8125rem; color: var(--text-2); }
+.result-card .match-factor p { margin: .1rem 0 0; }
+.result-card .match-factor .match-reason-pills { margin-top: .25rem; }
+
+/* Who lists it: a face (initials) and a name, not a strip over the photo. */
+.result-foot {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin-top: auto;
+  padding-top: .75rem;
+  border-top: 1px solid var(--border);
+}
+.result-body > :nth-last-child(2) { margin-bottom: .75rem; }
+.result-avatar {
+  flex-shrink: 0;
+  width: 32px; height: 32px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: var(--primary-soft-2);
+  color: var(--primary);
+  font-family: var(--font-head);
+  font-size: .875rem;
+  font-weight: 700;
+}
+.result-avatar-org { border-radius: var(--r-xs); }
+.result-who { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.result-who-name { font-size: .875rem; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.result-who-sub { font-size: .75rem; color: var(--text-2); }
+.result-verified { display: inline-flex; align-items: center; gap: .2rem; font-size: .75rem; font-weight: 600; color: var(--accent-dk); }
+.result-foot .own-badge { margin-left: auto; }
+.result-msg {
+  position: relative;
+  z-index: 2;
+  margin-left: auto;
+  flex-shrink: 0;
+  padding: .4rem .8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-head);
+  font-size: .8125rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+@media (hover:hover) and (pointer:fine) { .result-msg:hover { border-color: var(--primary); color: var(--primary); } }
+.result-msg:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }

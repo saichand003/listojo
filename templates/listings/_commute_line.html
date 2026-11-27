@@ -1,0 +1,23 @@
+{% load i18n %}
+{% comment %}
+  One line of plain text on where this place gets you: the drive to the
+  nearest downtown, else the Commute Score band. Up to two of the place's own
+  tags follow it, which is what replaced the
+  marketing description other sites put here. With no commute data the tags
+  carry the line alone; with neither, nothing renders.
+
+  Expects: item (a Listing or Community); optional tags, a list of labels
+  (listing.get_tags_list, community.community_amenities_list).
+{% endcomment %}
+{% with tag_list=tags|slice:":2" %}
+{% if item.downtown_drive_minutes and item.nearest_downtown or item.commute_score or tag_list %}
+<p class="commute-line">{% spaceless %}
+  {% if item.downtown_drive_minutes and item.nearest_downtown %}
+    <span class="commute-line-main">{% blocktranslate trimmed with minutes=item.downtown_drive_minutes place=item.nearest_downtown.name %}{{ minutes }} min to {{ place }}{% endblocktranslate %}</span>
+  {% elif item.commute_score %}
+    <span class="commute-line-main">{% blocktranslate trimmed with score=item.commute_score %}Commute Score {{ score }}{% endblocktranslate %}{% if item.commute_score_label %} &middot; {{ item.commute_score_label }}{% endif %}</span>
+  {% endif %}
+  {% for t in tag_list %}<span class="commute-line-tag">{{ t }}</span>{% endfor %}
+{% endspaceless %}</p>
+{% endif %}
+{% endwith %}

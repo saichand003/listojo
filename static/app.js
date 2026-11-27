@@ -14,6 +14,40 @@
   window.addEventListener('scroll', onScroll, { passive: true });
 })();
 
+/* ── SAVE HEART on listing cards ──────────────────────────────
+   Delegated so it also covers result cards swapped in by the AJAX
+   filter refresh. Only toggles state; the icon is styled from .is-saved,
+   so the markup is never rewritten. */
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest('button.fav-heart[data-fav-url]');
+  if (!btn) return;
+  e.preventDefault();
+  e.stopPropagation();
+  if (btn.dataset.busy) return;
+  btn.dataset.busy = '1';
+  var csrf = btn.dataset.csrf;
+  fetch(btn.dataset.favUrl, {
+    method: 'POST',
+    headers: {
+      'X-CSRFToken': csrf,
+      'X-Requested-With': 'XMLHttpRequest',
+      'Content-Type': 'application/x-www-form-urlencoded'
+    },
+    body: 'csrfmiddlewaretoken=' + encodeURIComponent(csrf)
+  })
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      var saved = !!data.is_favourite;
+      document.querySelectorAll('button.fav-heart[data-fav-url="' + btn.dataset.favUrl + '"]').forEach(function (b) {
+        b.classList.toggle('is-saved', saved);
+        b.setAttribute('aria-pressed', saved ? 'true' : 'false');
+        b.setAttribute('aria-label', saved ? b.dataset.labelSaved : b.dataset.labelSave);
+      });
+    })
+    .catch(function () {})
+    .then(function () { delete btn.dataset.busy; });
+});
+
 /* ── CARD IMAGE SLIDER ───────────────────────────────────────── */
 document.addEventListener('click', function (e) {
   var btn = e.target.closest('.thumb-nav');

@@ -1627,3 +1627,33 @@ msgstr "Las casas más vistas del mercado ahora mismo."
 #: templates/listings/home.html
 msgid "Explore all homes for sale"
 msgstr "Ver todas las casas en venta"
+
+#: templates/listings/_spec_line.html
+#: templates/listings/_trend_card_community.html
+msgctxt "bedrooms, short"
+msgid "bd"
+msgstr "rec."
+
+#: templates/listings/_spec_line.html
+msgctxt "one bathroom, short"
+msgid "ba"
+msgstr "baño"
+
+#: templates/listings/_spec_line.html
+msgctxt "bathrooms, short"
+msgid "ba"
+msgstr "baños"
+
+#: templates/listings/_commute_line.html
+#, python-format
+msgid "%(minutes)s min to %(place)s"
+msgstr "%(minutes)s min a %(place)s"
+
+#: templates/listings/_commute_line.html
+#, python-format
+msgid "Commute Score %(score)s"
+msgstr "Traslado %(score)s"
+
+#: templates/listings/_trend_card_community.html
+msgid "Special offer"
+msgstr "Oferta"

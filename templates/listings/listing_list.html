@@ -564,8 +564,6 @@ body.lj-map-active #view-wrapper { align-items: flex-start; }
   #list-panel.map-mode .listing-thumb-wrap { flex-basis: 150px !important; width: 150px !important; }
 }
 
-#list-panel.map-mode .featured-badge { display: none !important; }
-
 /* Carousel arrows — circular, appear on hover */
 #list-panel.map-mode .thumb-nav {
   display: flex !important;
@@ -597,189 +595,48 @@ body.lj-map-active #view-wrapper { align-items: flex-start; }
 }
 #list-panel.map-mode .thumb-dot.active { background: #fff !important; transform: scale(1.15) !important; }
 
-#list-panel.map-mode .listing-thumb-wrap .save-pill {
-  display: flex !important;
-  position: absolute !important;
-  top: .5rem !important;
-  right: .5rem !important;
-  background: rgba(255,255,255,.85) !important;
-  backdrop-filter: blur(4px) !important;
-  border: none !important;
-  border-radius: 999px !important;
-  padding: .25rem .5rem !important;
-  font-size: .7rem !important;
-  cursor: pointer !important;
-  color: #374151 !important;
-  z-index: 2 !important;
-}
-#list-panel.map-mode .listing-thumb-wrap .save-pill.save-pill-active { color: #e11d48 !important; }
-
-#list-panel.map-mode .listing-thumb-wrap .category-badge,
-#list-panel.map-mode .listing-thumb-wrap .new-badge {
-  position: absolute !important;
-  top: .5rem !important;
-  left: .5rem !important;
-  font-size: .62rem !important;
-  padding: .18rem .45rem !important;
-  border-radius: 6px !important;
-  z-index: 2 !important;
-}
-
-/* ── Split-view row body, shaped after the reference results rows ──
-   Title with the price opposite, the address under it, the verified /
-   availability line, the spec strip, the Match Factor callout, then the
-   actions. Grid areas pin the price to the top-right however the DOM
-   orders it; everything else flows full width underneath. */
-#list-panel.map-mode .listing-card { padding: var(--sp-4) !important; gap: var(--sp-5) !important; border: none !important; box-shadow: var(--shadow-sm) !important; }
+/* ── Split-view result row, Homes.com-style (~650 × 220) ──
+   Photo on the left; on the right the price, the specs line, the title and
+   address, one commute line with up to two tags, and who lists it. Same
+   markup as the list-view card (static/styles.css, .result-card). */
+#list-panel.map-mode .listing-card { padding: 0 !important; gap: 0 !important; border: none !important; box-shadow: var(--shadow-sm) !important; }
 #list-panel.map-mode .listing-card:hover { box-shadow: var(--shadow-md) !important; }
+#list-panel.map-mode .listing-card:focus-within { box-shadow: 0 0 0 2px var(--primary), var(--shadow-md) !important; }
 #list-panel.map-mode .listing-thumb-wrap {
-  flex: 0 0 236px !important;
-  width: 236px !important;
-  min-height: 176px !important;
-  align-self: flex-start !important;
-  aspect-ratio: 4 / 3 !important;
-  border-radius: var(--r-sm) !important;
+  flex: 0 0 290px !important;
+  width: 290px !important;
+  min-height: 220px !important;
+  align-self: stretch !important;
+  aspect-ratio: auto !important;
+  border-radius: 0 !important;
 }
+/* The photo fills the row's height instead of setting it, so a tall image
+   cannot stretch the row past the text beside it. */
+#list-panel.map-mode .listing-thumb-track { position: absolute !important; inset: 0 !important; height: auto !important; }
 #list-panel.map-mode .listing-thumb,
-#list-panel.map-mode .listing-thumb-placeholder { min-height: 176px !important; }
+#list-panel.map-mode .listing-thumb-placeholder { height: 100% !important; min-height: 220px !important; }
 @media (max-width: 1180px) {
-  #list-panel.map-mode .listing-thumb-wrap { flex-basis: 180px !important; width: 180px !important; min-height: 140px !important; }
-  #list-panel.map-mode .listing-thumb, #list-panel.map-mode .listing-thumb-placeholder { min-height: 140px !important; }
+  #list-panel.map-mode .listing-thumb-wrap { flex-basis: 220px !important; width: 220px !important; min-height: 200px !important; }
+  #list-panel.map-mode .listing-thumb-track,
+  #list-panel.map-mode .listing-thumb,
+  #list-panel.map-mode .listing-thumb-placeholder { min-height: 200px !important; }
 }
-#list-panel.map-mode .thumb-count {
-  left: .5rem !important; right: auto !important; bottom: .5rem !important;
-  background: rgba(10,15,29,.78) !important; color: #fff !important;
-  border-radius: 999px !important; padding: .2rem .55rem !important;
-  font-size: .6875rem !important; font-weight: 600 !important;
-}
-#list-panel.map-mode .listing-thumb-wrap .save-pill {
-  width: 32px !important; height: 32px !important; padding: 0 !important;
-  align-items: center !important; justify-content: center !important;
-  font-size: .95rem !important; background: rgba(255,255,255,.92) !important;
-  box-shadow: var(--shadow-sm) !important;
-}
-#list-panel.map-mode .listing-thumb-wrap .category-badge,
-#list-panel.map-mode .listing-thumb-wrap .new-badge { border-radius: 999px !important; font-weight: 700 !important; }
-
+#list-panel.map-mode .thumb-count { left: auto !important; right: .6rem !important; bottom: .6rem !important; }
 #list-panel.map-mode .listing-body {
-  padding: 0 !important;
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) auto !important;
-  column-gap: var(--sp-4) !important;
-  row-gap: .3rem !important;
-  align-content: start !important;
-}
-#list-panel.map-mode .listing-body > * { grid-column: 1 / -1; margin: 0 !important; }
-
-#list-panel.map-mode .card-kicker { grid-column: 1 !important; grid-row: 1 !important; }
-#list-panel.map-mode .card-title-row { grid-column: 1 !important; grid-row: 2 !important; align-items: flex-start !important; gap: .5rem !important; }
-#list-panel.map-mode .card-title-row h3 {
-  font-family: var(--font-head) !important;
-  font-size: 1.3125rem !important;
-  font-weight: 700 !important;
-  letter-spacing: -.02em !important;
-  line-height: 1.25 !important;
-  white-space: normal !important;
-  display: -webkit-box !important;
-  -webkit-line-clamp: 2 !important;
-  -webkit-box-orient: vertical !important;
-  overflow: hidden !important;
-}
-#list-panel.map-mode .card-title-row h3 a:hover { color: var(--primary) !important; }
-#list-panel.map-mode .card-title-row .save-pill { display: none !important; }
-/* Split is the default view, so the score has to show here too. The column
-   is narrow (the price owns the right), so the badge sits under the title
-   rather than squeezing it. */
-#list-panel.map-mode .card-title-row { flex-wrap: wrap !important; row-gap: .35rem !important; }
-#list-panel.map-mode .card-title-row h3 { flex: 1 1 100%; min-width: 0; }
-
-#list-panel.map-mode .price {
-  grid-column: 2 !important;
-  grid-row: 1 / span 2 !important;
-  align-self: start !important;
-  text-align: right !important;
-  font-family: var(--font-head) !important;
-  font-size: 1.625rem !important;
-  font-weight: 800 !important;
-  letter-spacing: -.03em !important;
-  line-height: 1.1 !important;
-  color: var(--text) !important;
-  -webkit-text-fill-color: var(--text) !important;
-  background: none !important;
-  white-space: nowrap !important;
-}
-#list-panel.map-mode .price .price-unit {
-  font-family: var(--font-body) !important;
-  font-size: .8125rem !important;
-  font-weight: 400 !important;
-  letter-spacing: 0 !important;
-  color: var(--text-3) !important;
-  -webkit-text-fill-color: var(--text-3) !important;
-}
-
-#list-panel.map-mode .card-meta-row { grid-column: 1 !important; grid-row: 3 !important; font-size: .875rem !important; color: var(--text-2) !important; }
-#list-panel.map-mode .card-meta-row svg { opacity: 1 !important; color: var(--primary) !important; fill: var(--primary) !important; }
-#list-panel.map-mode .dom-chip { display: none !important; }
-
-#list-panel.map-mode .verified-owner-badge,
-#list-panel.map-mode .card-avail { display: inline-flex !important; }
-
-#list-panel.map-mode .card-specs-row {
+  padding: var(--sp-4) var(--sp-5) !important;
   display: flex !important;
-  align-items: center !important;
-  gap: .6rem !important;
-  padding: .55rem 0 !important;
-  margin-top: .2rem !important;
-  border-top: 1px solid var(--border) !important;
-  border-bottom: 1px solid var(--border) !important;
-  font-size: .8125rem !important;
-  color: var(--text-2) !important;
+  flex-direction: column !important;
 }
-#list-panel.map-mode .card-spec-item { font-size: .8125rem !important; }
-#list-panel.map-mode .card-spec-dot { font-size: .3rem !important; color: var(--border-2) !important; }
+#list-panel.map-mode .result-price { font-size: 1.625rem; }
 
-#list-panel.map-mode .match-factor { display: block !important; margin-top: .35rem !important; }
-#list-panel.map-mode .match-reason-pills { display: flex !important; }
-#list-panel.map-mode .listing-tag-pills { display: none !important; }
-
-#list-panel.map-mode .card-actions {
-  display: flex !important;
-  justify-content: flex-end !important;
-  gap: .5rem !important;
-  margin-top: .5rem !important;
-}
-#list-panel.map-mode .card-actions > * { flex: 0 0 auto !important; width: auto !important; padding: .55rem 1rem !important; }
-#list-panel.map-mode .card-btn-primary {
-  background: var(--surface-2) !important;
-  color: var(--text) !important;
-  border: 1px solid var(--border) !important;
-}
-#list-panel.map-mode .card-btn-tour { display: inline-flex !important; }
-#list-panel.map-mode .card-actions { align-items: center !important; }
-#list-panel.map-mode .card-actions .card-actions-note {
-  display: inline-flex !important;
-  flex: 1 1 auto !important;
-  padding: 0 !important;
-  align-items: center !important;
-  gap: .35rem !important;
-  font-size: .75rem !important;
-  color: var(--text-2) !important;
-}
-#list-panel.map-mode .card-actions .card-actions-note { white-space: nowrap !important; }
-#list-panel.map-mode .card-kicker { white-space: nowrap !important; overflow: hidden !important; }
-/* Chat stays in split view, as an icon, so the row keeps the reference's
-   two labelled actions. */
-#list-panel.map-mode .card-actions .open-chat-btn,
-#list-panel.map-mode .card-actions a.card-btn-secondary:not([href*="#"]) {
-  font-size: 0 !important; gap: 0 !important; padding: .55rem .7rem !important;
-}
-#list-panel.map-mode .card-actions .open-chat-btn svg,
-#list-panel.map-mode .card-actions a.card-btn-secondary:not([href*="#"]) svg { width: 16px !important; height: 16px !important; opacity: .8 !important; }
-#list-panel.map-mode .card-actions-note::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
-
+/* Narrow split view: back to the vertical card. */
 @media (max-width: 700px) {
   #list-panel.map-mode .listing-card { flex-direction: column !important; }
-  #list-panel.map-mode .listing-thumb-wrap { width: 100% !important; flex-basis: auto !important; }
+  #list-panel.map-mode .listing-thumb-wrap { width: 100% !important; flex-basis: auto !important; min-height: 0 !important; }
+  #list-panel.map-mode .listing-thumb-track { position: relative !important; }
+  #list-panel.map-mode .listing-thumb-track,
+  #list-panel.map-mode .listing-thumb,
+  #list-panel.map-mode .listing-thumb-placeholder { height: 220px !important; min-height: 0 !important; }
 }
 
 /* The preference banner stays in split view, as in the reference. */
