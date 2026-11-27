@@ -7700,27 +7700,125 @@ footer {
 /* Second trending row (homes for sale) sits under the rentals grid. */
 .trend-row-next { margin-top: 4rem; }
 @media (max-width: 640px) { .trend-row-next { margin-top: 2.5rem; } }
-.trend-grid .trend-card {
-  position: relative;
-  width: auto;
-  border: none;
-  box-shadow: var(--shadow-sm);
-}
+.trend-grid .trend-card { width: auto; border: none; box-shadow: var(--shadow-sm); }
 @media (hover:hover) and (pointer:fine) {
   .trend-grid .trend-card:hover { box-shadow: var(--shadow-lg); transform: none; }
-  .trend-grid .trend-card:hover .trend-card-title a { color: var(--primary); }
 }
-.trend-grid .trend-card:focus-within { box-shadow: 0 0 0 2px var(--primary), var(--shadow-md); }
 .trend-grid .trend-card-media { height: auto; aspect-ratio: 16 / 10; }
 .trend-grid .trend-card-media img { transition-duration: 500ms; }
-/* One chip at most on the photo (5 of 5 reference sites). */
-.trend-grid .trend-chip {
-  top: .75rem; left: .75rem;
-  background: rgba(255,255,255,.94);
-  color: var(--text);
-  box-shadow: var(--shadow-xs);
+.trend-chips {
+  position: absolute;
+  top: .6rem; left: .6rem;
+  display: flex;
+  gap: .3rem;
+}
+.trend-chips .trend-chip { position: static; display: inline-flex; align-items: center; gap: .2rem; box-shadow: var(--shadow-xs); }
+.trend-chip-soft {
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  color: var(--accent-dk);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
+.trend-score {
+  position: absolute;
+  top: .6rem; right: .6rem;
+  padding: .22rem .6rem;
+  border-radius: 999px;
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  font-family: var(--font-head);
+  font-size: .6875rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+.trend-verified {
+  position: absolute;
+  left: .6rem; right: .6rem; bottom: .6rem;
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .3rem .55rem;
+  border-radius: var(--r-xs);
+  background: rgba(10,15,29,.8);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #fff;
+  font-family: var(--font-head);
+  font-size: .6875rem;
+  font-weight: 600;
+}
+.trend-verified svg { color: var(--accent-2); flex-shrink: 0; }
+
+.trend-grid .trend-card-body { padding: var(--sp-6); gap: .25rem; }
+.trend-grid .trend-card-price { font-size: 1.5rem; }
+.trend-grid .trend-card-pricerow { align-items: center; margin-bottom: .1rem; }
+.trend-fav {
+  flex-shrink: 0;
+  margin-left: auto;
+  width: 34px; height: 34px;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-press) var(--ease-out);
+}
+.trend-fav svg { fill: currentColor; }
+.trend-fav:active { transform: scale(.92); }
+@media (hover:hover) and (pointer:fine) {
+  .trend-fav:hover { background: #FDE8EC; color: #E11D48; }
+}
+.trend-fav.save-pill-active { color: #E11D48; background: #FDE8EC; }
+
+.trend-grid .trend-card-title { font-size: 1.25rem; -webkit-line-clamp: 1; line-clamp: 1; }
+.trend-grid .trend-card-loc { font-size: .875rem; color: var(--text-2); margin-top: .15rem; }
+.trend-grid .trend-card-loc svg { color: var(--primary); }
+.trend-grid .trend-card-specs {
+  gap: .4rem var(--sp-4);
+  margin: .6rem 0;
+  padding: .6rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: .8125rem;
+}
+.trend-grid .trend-card-specs li { display: inline-flex; align-items: center; gap: .3rem; }
+.trend-grid .trend-card-specs li + li::before { content: none; }
+.trend-reason {
+  display: flex;
+  align-items: flex-start;
+  gap: .35rem;
+  margin-bottom: var(--sp-4);
+  padding: .55rem .7rem;
+  border-radius: var(--r-sm);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.trend-reason svg { flex-shrink: 0; margin-top: .15rem; }
+.trend-grid .trend-card-cta {
+  display: block;
+  margin: auto 0 0;
+  padding: .6rem;
+  border-radius: var(--r-sm);
+  background: var(--surface-3);
+  color: var(--primary);
+  font-family: var(--font-head);
+  font-size: .875rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+@media (hover:hover) and (pointer:fine) {
+  .trend-grid .trend-card-cta:hover { background: var(--primary-fill); color: var(--on-primary); }
+}
+
+/* Card link, save heart, specs line and commute line: shared by the
+   results cards (_listings_grid.html). */
 /* The whole card is one link: the title's link is stretched over it. The
    heart sits above it (z-index) so it stays its own control. */
 .card-link { color: inherit; text-decoration: none; }
@@ -7750,17 +7848,6 @@ footer {
 @media (hover:hover) and (pointer:fine) { .fav-heart:hover { color: #E11D48; } }
 .fav-heart:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
-.trend-grid .trend-card-body { padding: var(--sp-5) var(--sp-6) var(--sp-6); gap: .3rem; }
-/* Price first and largest. */
-.trend-grid .trend-card-price {
-  margin: 0;
-  font-size: 1.625rem;
-  line-height: 1.15;
-  font-variant-numeric: tabular-nums;
-}
-.trend-card-none { font-size: 1.125rem; font-weight: 700; letter-spacing: -.01em; color: var(--text-2); }
-.trend-card-from { font-family: var(--font-body); font-size: .875rem; font-weight: 500; color: var(--text-2); letter-spacing: 0; }
-
 /* Specs as one plain line: "2 bd · 1 ba · 1,180 sq ft". */
 .spec-line {
   margin: 0;
@@ -7775,21 +7862,6 @@ footer {
 .spec-line > span:last-child { flex-shrink: 1; overflow: hidden; text-overflow: ellipsis; }
 .spec-line > span + span::before { content: '\00B7'; margin: 0 .45rem; color: var(--text-3); }
 .spec-line b { font-weight: 700; font-variant-numeric: tabular-nums; }
-
-.trend-grid .trend-card-title {
-  margin-top: .35rem;
-  font-size: 1rem;
-  font-weight: 600;
-  -webkit-line-clamp: 1; line-clamp: 1;
-}
-.trend-grid .trend-card-loc {
-  display: block;
-  font-size: .875rem;
-  color: var(--text-2);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
 
 /* Commute (and up to two tags) as one line of plain text, no callout box. */
 .commute-line {
